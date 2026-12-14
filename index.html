@@ -3,327 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Wukong Rewards partner milestones and gift shop." />
-  <title>VIP Milestones &amp; Gift Shop | Wukong Rewards</title>
+  <title>Wukong Rewards | Leaderboards, Giveaways, 25M OSRS Trial & Strategy Hub</title>
+  <meta name="description" content="Join Wukong Rewards across Runewager, Castle.com, RuneLuck (25M OSRS Free Trial), SportsHub, and Sand Stakes. Track monthly leaderboards, enter weekly giveaways, and claim VIP rakeback." />
+  <meta name="robots" content="index, follow" />
   <style>
     :root {
-      --bg: #080c14;
-      --card: #101726;
-      --border: #1e293b;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --border: #26354d;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
       --accent-glow: rgba(16, 185, 129, 0.16);
       --gold: #f59e0b;
       --purple: #8b5cf6;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #122136 0%, var(--bg) 50%);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-      line-height: 1.5;
-    }
-    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .logo { font-weight: 900; font-size: 1.2rem; }
+    body { background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 70px; }
+
+    /* Nav */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 22px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; gap: 12px; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; }
     .logo span { color: var(--accent); }
     .nav-links { display: flex; gap: 16px; font-size: 0.88rem; font-weight: 700; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover { color: var(--text); }
 
-    .partner-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .p-tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      transition: 0.2s;
-    }
+    /* Hero */
+    .hero { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px 20px; margin-bottom: 28px; }
+    .pill-top { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 10px; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 20px; font-size: 0.95rem; }
+
+    /* Free Credits & 25M OSRS Trial Banner */
+    .free-credit-box { background: linear-gradient(135deg, #122922 0%, #0f172a 100%); border: 1px solid var(--accent); border-radius: 16px; padding: 22px; margin-bottom: 32px; }
+    .free-credit-box h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--accent); }
+    .trial-highlight { display: inline-block; background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; }
+    .ticket-preview { background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 14px; font-family: monospace; font-size: 0.85rem; color: #e2e8f0; margin: 14px 0; white-space: pre-line; }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
+    .btn-green { background: var(--accent); color: #052e16; }
+    .btn-green:hover { opacity: 0.9; }
+    .btn-gold { background: var(--gold); color: #451a03; }
+    .btn-dark { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-dark:hover { border-color: var(--accent); }
+
+    /* 5 Partner Tabs */
+    .partner-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-bottom: 22px; }
+    .p-tab { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .p-tab.active { border-color: var(--accent); background: var(--accent-glow); }
-    .p-tab:focus-visible, .code-btn:focus-visible, .play-btn:focus-visible, .btn-sm:focus-visible, .redeem-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    .badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
-    .b-live { background: var(--accent); color: #052e16; }
-    .b-soon { background: var(--gold); color: #451a03; }
-    .p-panel { display: none; }
+    .tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 5px; font-weight: 800; text-transform: uppercase; }
+    .tag-live { background: var(--accent); color: #052e16; }
+    .tag-trial { background: var(--gold); color: #451a03; }
+    .tag-new { background: var(--purple); color: #fff; }
+
+    .p-panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 36px; }
     .p-panel.active { display: block; }
-    .p-panel[hidden] { display: none; }
 
-    .hero {
-      text-align: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 20px;
-      margin-bottom: 28px;
-    }
-    h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 8px; }
-    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 18px; font-size: 0.92rem; }
-    .cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .code-btn {
-      background: var(--bg);
-      border: 1px dashed var(--accent);
-      color: var(--text);
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .code-btn span { color: var(--accent); font-family: monospace; }
-    .play-btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #052e16;
-      text-decoration: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 800;
-    }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 36px; }
-    .lvl-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .lvl-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
-    .lvl-wager { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
-    .lvl-reward { color: var(--accent); font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; }
-    .btn-sm {
-      display: block;
-      text-align: center;
-      padding: 8px;
-      background: #1e293b;
-      color: var(--text);
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .btn-sm:hover { background: var(--accent); color: #052e16; }
+    /* Pros & Cons Grid */
+    .pc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
+    .pc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .pc-box h4 { margin: 0 0 8px; font-size: 0.95rem; }
+    .pc-box.pros h4 { color: var(--accent); }
+    .pc-box.cons h4 { color: var(--danger); }
+    .pc-box ul { margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--muted); }
+    .pc-box li { margin-bottom: 5px; }
 
-    .shop-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin: 40px 0 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .shop-header h2 { margin: 0; font-size: 1.4rem; }
-    .pts-pill {
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid var(--purple);
-      color: #c4b5fd;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .shop-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
-    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .shop-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .shop-icon { font-size: 1.8rem; margin-bottom: 8px; }
-    .shop-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-    .shop-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
-    .shop-price { font-weight: 800; color: var(--gold); font-size: 0.95rem; margin-bottom: 10px; }
-    .redeem-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 8px;
-      padding: 9px;
-      color: #052e16;
-      background: var(--accent);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .redeem-btn:hover { filter: brightness(1.08); }
-    .redeem-btn:disabled { background: #334155; color: var(--muted); cursor: not-allowed; }
-    .status-message { min-height: 1.5em; color: #c4b5fd; font-size: 0.85rem; margin: 12px 0 0; }
-    footer { text-align: center; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+    /* Leaderboard Table */
+    .lb-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-top: 24px; }
+    .lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .lb-head h3 { margin: 0; font-size: 1.1rem; }
+    .lb-pool { background: var(--accent-glow); color: var(--accent); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; }
+    table.lb-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.lb-table th { text-align: left; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    table.lb-table td { padding: 10px; border-bottom: 1px solid rgba(38, 53, 77, 0.5); font-weight: 600; }
+    table.lb-table tr:last-child td { border-bottom: none; }
+    .rank-1 { color: var(--gold); font-weight: 900; }
+    .rank-2 { color: #cbd5e1; font-weight: 800; }
+    .rank-3 { color: #d97706; font-weight: 800; }
+    .prize-cell { color: var(--accent); font-weight: 800; }
+
+    /* Milestones Grid */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
+    .lvl-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .lvl-card strong { display: block; font-size: 1.05rem; margin: 4px 0; }
+    .lvl-reward { color: var(--accent); font-weight: 800; font-size: 0.9rem; }
+
+    /* Giveaways Section */
+    .section-head { margin: 42px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .giveaway-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .gw-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .gw-badge { display: inline-block; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; text-transform: uppercase; }
+    .gw-prize { font-size: 1.35rem; font-weight: 900; color: var(--gold); margin: 4px 0 8px; }
+
+    /* Strategy & RTP Section */
+    .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .strat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .strat-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--gold); }
+    .rtp-tag { display: inline-block; background: var(--bg); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .strat-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav aria-label="Main navigation">
-      <div class="logo">🐒 WUKONG<span> REWARDS</span></div>
-      <div class="nav-links">
-        <a href="#partners" class="active">Partners &amp; Milestones</a>
-        <a href="#giftshop">🎁 Gift Shop</a>
-        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord</a>
-      </div>
-    </nav>
 
-    <main>
-      <div class="partner-tabs" id="partners" role="tablist" aria-label="Reward partners">
-        <button class="p-tab active" id="tab-p1" type="button" role="tab" aria-selected="true" aria-controls="p1" onclick="showPartner(event, 'p1')">
-          ⚔️ Runewager <span class="badge b-live">20% Deal</span>
-        </button>
-        <button class="p-tab" id="tab-p2" type="button" role="tab" aria-selected="false" aria-controls="p2" onclick="showPartner(event, 'p2')">
-          🏰 Castle <span class="badge b-soon">Soon</span>
-        </button>
-        <button class="p-tab" id="tab-p3" type="button" role="tab" aria-selected="false" aria-controls="p3" onclick="showPartner(event, 'p3')">
-          ⚡ Partner #3 <span class="badge b-live">Active</span>
-        </button>
-        <button class="p-tab" id="tab-p4" type="button" role="tab" aria-selected="false" aria-controls="p4" onclick="showPartner(event, 'p4')">
-          🎲 Partner #4 <span class="badge b-live">Active</span>
-        </button>
-      </div>
+<div class="container">
+  <nav>
+    <div class="logo">🐒 WUKONG<span>REWARDS</span></div>
+    <div class="nav-links">
+      <a href="#partners">Leaderboards & Partners</a>
+      <a href="#freecredits">🍀 25M OSRS Trial</a>
+      <a href="#giveaways">🎉 Giveaways</a>
+      <a href="#strategies">🧠 RTP & Strategies</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </nav>
 
-      <section id="p1" class="p-panel active" role="tabpanel" aria-labelledby="tab-p1">
-        <div class="hero">
-          <h1>Runewager Monthly Milestones</h1>
-          <p>Wager under code <strong>YOURCODE</strong> to earn 5% weekly house-edge rakeback, instant cash milestones, and <strong>10 Shop Points per $1,000 wagered</strong>.</p>
-          <div class="cta-row">
-            <button class="code-btn" type="button" onclick="copyText('YOURCODE')">CODE: <span>YOURCODE</span> 📋</button>
-            <a href="https://runewager.com" target="_blank" rel="nofollow noopener noreferrer" class="play-btn">Play on Runewager →</a>
-          </div>
-        </div>
-        <div class="cards-grid">
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 01</span><span>+25 PTS</span></div><div class="lvl-wager">$2,500 Wagered</div><div class="lvl-reward">$2.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 02</span><span>+50 PTS</span></div><div class="lvl-wager">$5,000 Wagered</div><div class="lvl-reward">$2.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 03</span><span>+100 PTS</span></div><div class="lvl-wager">$10,000 Wagered</div><div class="lvl-reward">$4.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 04</span><span>+250 PTS</span></div><div class="lvl-wager">$25,000 Wagered</div><div class="lvl-reward">$12.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 05</span><span>+500 PTS</span></div><div class="lvl-wager">$50,000 Wagered</div><div class="lvl-reward">$20.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-          <div class="lvl-card"><div class="lvl-top"><span>LVL 06</span><span>+1,000 PTS</span></div><div class="lvl-wager">$100,000 Wagered</div><div class="lvl-reward">$40.00 Cash Reward</div><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-sm">Claim on Discord</a></div>
-        </div>
-      </section>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="pill-top">Partner Leaderboards • 25M OSRS Free Trial • Weekly Giveaways</div>
+    <h1>Why Play Alone When You Can Get Free Trial Credits, Rakeback & Leaderboard Cash?</h1>
+    <p>Join under code <strong>YOURCODE</strong> across our 5 vetted partners to compete on dedicated monthly wager leaderboards, enter weekly Discord giveaways, and claim a <strong>25M OSRS Free Trial on RuneLuck</strong>.</p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <a href="#freecredits" class="btn btn-gold">🍀 Claim 25M OSRS Free Trial</a>
+      <a href="#partners" class="btn btn-green">🏆 View Partner Leaderboards</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-dark">Join Discord →</a>
+    </div>
+  </header>
 
-      <section id="p2" class="p-panel" role="tabpanel" aria-labelledby="tab-p2" hidden>
-        <div class="hero">
-          <h1>🏰 Castle PvP Arena — Launching Soon</h1>
-          <p>We are currently locking in an exclusive wager-share and milestone deal with Castle. Join our Discord to get notified when the Castle code goes live.</p>
-          <div class="cta-row"><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="play-btn">Join Discord Waitlist →</a></div>
-        </div>
-      </section>
-
-      <section id="p3" class="p-panel" role="tabpanel" aria-labelledby="tab-p3" hidden>
-        <div class="hero">
-          <h1>⚡ Partner #3 Monthly Milestones</h1>
-          <p>Partner details, referral code, and reward terms will be announced here. Check back for updates.</p>
-          <div class="cta-row"><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="play-btn">Get updates on Discord →</a></div>
-        </div>
-      </section>
-
-      <section id="p4" class="p-panel" role="tabpanel" aria-labelledby="tab-p4" hidden>
-        <div class="hero">
-          <h1>🎲 Partner #4 Monthly Milestones</h1>
-          <p>Partner details, referral code, and reward terms will be announced here. Check back for updates.</p>
-          <div class="cta-row"><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="play-btn">Get updates on Discord →</a></div>
-        </div>
-      </section>
-
-      <section id="giftshop" aria-labelledby="shop-title">
-        <div class="shop-header">
-          <h2 id="shop-title">🎁 Rewards Gift Shop</h2>
-          <span class="pts-pill">Demo balance: <span id="points-balance">425</span> points</span>
-        </div>
-        <p class="shop-note">Demo shop only: point balance and redemptions are stored in this browser and are not connected to a partner account.</p>
-        <div class="shop-grid">
-          <article class="shop-card">
-            <div><div class="shop-icon" aria-hidden="true">☕</div><div class="shop-title">Coffee Voucher</div><div class="shop-desc">A small pick-me-up for your next session.</div></div>
-            <div><div class="shop-price">75 points</div><button class="redeem-btn" type="button" data-cost="75" data-reward="Coffee Voucher">Redeem</button></div>
-          </article>
-          <article class="shop-card">
-            <div><div class="shop-icon" aria-hidden="true">🎟️</div><div class="shop-title">Mystery Drop</div><div class="shop-desc">Try your luck with a mystery community reward.</div></div>
-            <div><div class="shop-price">150 points</div><button class="redeem-btn" type="button" data-cost="150" data-reward="Mystery Drop">Redeem</button></div>
-          </article>
-          <article class="shop-card">
-            <div><div class="shop-icon" aria-hidden="true">👑</div><div class="shop-title">VIP Perk</div><div class="shop-desc">A premium perk for the Wukong Rewards community.</div></div>
-            <div><div class="shop-price">300 points</div><button class="redeem-btn" type="button" data-cost="300" data-reward="VIP Perk">Redeem</button></div>
-          </article>
-        </div>
-        <p id="shop-status" class="status-message" role="status" aria-live="polite"></p>
-      </section>
-    </main>
-
-    <footer>Rewards and partner offers are subject to partner terms. Please play responsibly and only where legal.</footer>
-  </div>
-
-  <script>
-    function showPartner(event, panelId) {
-      document.querySelectorAll('.p-tab').forEach((tab) => {
-        const selected = tab === event.currentTarget;
-        tab.classList.toggle('active', selected);
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-      });
-      document.querySelectorAll('.p-panel').forEach((panel) => {
-        const selected = panel.id === panelId;
-        panel.classList.toggle('active', selected);
-        panel.hidden = !selected;
-      });
-    }
-
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById('shop-status').textContent = 'Code copied: ' + text;
-      } catch (error) {
-        const manualCopy = window.prompt('Copy this code:', text);
-        if (manualCopy === null) {
-          document.getElementById('shop-status').textContent = 'Copy was cancelled. Code: ' + text;
-        }
-      }
-    }
-
-    const pointsKey = 'wukong-rewards-demo-points';
-    const balanceElement = document.getElementById('points-balance');
-    const shopStatus = document.getElementById('shop-status');
-    let points = Number(localStorage.getItem(pointsKey));
-    if (!Number.isFinite(points) || points < 0) points = 425;
-    balanceElement.textContent = String(points);
-
-    document.querySelectorAll('.redeem-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        const cost = Number(button.dataset.cost);
-        if (!Number.isFinite(cost) || cost < 0) {
-          shopStatus.textContent = 'This reward has an invalid point cost.';
-          return;
-        }
-        if (points < cost) {
-          shopStatus.textContent = 'Not enough demo points to redeem this reward.';
-          return;
-        }
-        points -= cost;
-        localStorage.setItem(pointsKey, String(points));
-        balanceElement.textContent = String(points);
-        shopStatus.textContent = button.dataset.reward + ' redeemed in the demo. No real reward was issued.';
-      });
-    });
-  </script>
-</body>
-</html>
+  <!-- FREE CREDITS & RUNELUCK 25M OSRS TRIAL TICKET BOX -->
+  <section id="freecredits" class="free-credit-box">
+    <div class="trial-highlight">🔥 FEATURED PROMO: 25M OSRS FREE TRIAL ON RUNELUCK</div>
+    <h2>🎁 Claim Free Trial Credits & Verify Your Leaderboard Account</h2>
+    
